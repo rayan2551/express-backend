@@ -19,7 +19,7 @@ DB_NAME=fullstack
 
 This connects the backend to your MongoDB Atlas database.
 
-#API Endpoints
+# API Endpoints
 GET /lessons  
 
 Returns all lessons stored in the lesson collection.
@@ -49,7 +49,7 @@ The backend is deployed on Render and provides a live REST API for the Vue front
 Backend URL (example):
 
 
-https://express-backend-1g5j.onrender.com
+https://express-backend-1g5j.onrender.com/lessons
 
 # Author
 
