@@ -1,5 +1,13 @@
 // server.js
 
+/**
+ * Express Backend for After-School Lessons App
+ * Handles lesson retrievals, order creations, and lesson updates.
+ * Includes middleware for logging, static file serving, and JSON parsing.
+ * Connected to MongoDB Atlas using native MongoDB driver.
+*/
+
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -10,25 +18,25 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ---------- LOGGER MIDDLEWARE (for coursework) ----------
+// ---------- LOGGER MIDDLEWARE ----------
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
   next();
 });
 
-// ---------- STATIC FILES MIDDLEWARE (for images) ----------
+// ---------- STATIC FILES MIDDLEWARE ----------
 app.use('/images', express.static(path.join(__dirname, 'images')));
 
 // ---------- MONGODB CONNECTION ----------
 const uri = process.env.MONGODB_URI; // from .env
-const client = new MongoClient(uri); // using mongodb@5.8.0
+const client = new MongoClient(uri); 
 
 let db;
 
 async function getDb() {
   if (!db) {
     await client.connect();
-    db = client.db(process.env.DB_NAME); // e.g. "fullstack"
+    db = client.db(process.env.DB_NAME); // "fullstack"
     console.log('✅ Connected to MongoDB');
   }
   return db;
