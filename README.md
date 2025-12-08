@@ -1,52 +1,58 @@
-After-School Lessons App — Express Backend
-Getting Started
+##After-School Lessons App — Express Backend
 
-Install dependencies:
+This is the backend API for the After-School Lessons Web Application, developed for the CST3144 – Full Stack Development coursework. It is built using Node.js, Express, and the native MongoDB Node.js driver, as required by the module. The backend provides lesson data, processes orders, and serves static lesson images.
 
+#Getting Started
+Install Dependencies  
 npm install
+
+Run the Development Server  
 npm run dev
 
+#Environment Variables
 
-Create a .env file in the backend root:
+Create a .env file in the backend root with:  
 
 MONGODB_URI=your_connection_string
-DB_NAME=fullstack
+DB_NAME=fullstack  
 
 
-This connects the application to your MongoDB Atlas database.
-The backend uses the native MongoDB Node.js driver as required by the coursework.
+This connects the backend to your MongoDB Atlas database.
 
-Using the Backend
+#API Endpoints
+GET /lessons  
 
-This backend provides REST API endpoints used by the Vue.js frontend for managing lessons and processing orders.
-Images for lessons are served from the images folder using Express static file middleware.
+Returns all lessons stored in the lesson collection.
 
-API Endpoints
+POST /orders  
 
-GET /lessons
-Returns all lessons stored in the database.
+Creates a new order with customer details and the selected lesson items.
+Saved in the order collection.
 
-POST /orders
-Creates a new order containing customer details and selected lessons.
+PUT /lessons/:id  
 
-PUT /lessons/:id
-Updates any field of a lesson document (e.g., spaces available).
+Updates any field of a lesson document (commonly used to update available lesson spaces after checkout).
 
-Static Files
+#Static Files
 
-Lesson images are served from:
+Lesson images are served using Express static middleware:  
 
-/images/<image_name>
+/images/<image_name>  
 
 
-Place lesson images inside the images directory.
+Place all lesson images inside the images/ directory.
 
-Hosting
+#Hosting
 
-The backend is deployed using Render.
-(need to upload once done.)
+The backend is deployed on Render and provides a live REST API for the Vue frontend.  
 
-Author:
-Muhammad Rayan (rayan2551)
-ID: M00957926
-Full Stack Development
+Backend URL (example):
+
+
+https://express-backend-1g5j.onrender.com
+
+#Author
+
+Muhammad Rayan  
+Student ID: M00957926  
+Module: CST3144 – Full Stack Development
