@@ -102,9 +102,9 @@ app.put('/lessons/:id', async (req, res) => {
 
     res.json({ message: 'Lesson updated' });
   } catch (err) {
-    console.error('Error updating lesson:', err);
-    res.status(500).json({ error: 'Failed to update lesson' });
-  }
+  console.error(`Error updating lesson with ID ${req.params.id}:`, err); 
+  res.status(500).json({ error: 'Failed to update lesson' });
+}
 });
 
 // ---------- START SERVER ----------
