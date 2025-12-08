@@ -64,6 +64,8 @@ app.post('/orders', async (req, res) => {
     const db = await getDb();
     const order = req.body;
 
+   // Basic payload validation for creating an order.
+   // Ensures the request contains name, phone, and an array of items before saving to MongoDB.
     if (!order || !order.name || !order.phone || !Array.isArray(order.items)) {
       return res.status(400).json({ error: 'Invalid order payload' });
     }
