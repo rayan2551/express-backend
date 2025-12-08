@@ -1,15 +1,15 @@
-##After-School Lessons App — Express Backend
+## After-School Lessons App — Express Backend
 
 This is the backend API for the After-School Lessons Web Application, developed for the CST3144 – Full Stack Development coursework. It is built using Node.js, Express, and the native MongoDB Node.js driver, as required by the module. The backend provides lesson data, processes orders, and serves static lesson images.
 
-#Getting Started
+# Getting Started
 Install Dependencies  
 npm install
 
 Run the Development Server  
 npm run dev
 
-#Environment Variables
+# Environment Variables
 
 Create a .env file in the backend root with:  
 
@@ -33,7 +33,7 @@ PUT /lessons/:id
 
 Updates any field of a lesson document (commonly used to update available lesson spaces after checkout).
 
-#Static Files
+# Static Files
 
 Lesson images are served using Express static middleware:  
 
@@ -42,7 +42,7 @@ Lesson images are served using Express static middleware:
 
 Place all lesson images inside the images/ directory.
 
-#Hosting
+# Hosting
 
 The backend is deployed on Render and provides a live REST API for the Vue frontend.  
 
@@ -51,7 +51,7 @@ Backend URL (example):
 
 https://express-backend-1g5j.onrender.com
 
-#Author
+# Author
 
 Muhammad Rayan  
 Student ID: M00957926  
